@@ -1,0 +1,35 @@
+CONFRONTO SISTEMA INTEGRATO - DIAGNOSI CARDIACA
+======================================================================
+
+Strategia integrazione adattiva:
+  ML confidente (>0.6 o <0.4): score = ML
+  ML incerto (0.4-0.6): score = 0.60*ML + 0.25*KB + 0.15*CSP
+
+Risultati per paziente:
+  ID  Eta       KB       ML      CSP  Integrato   Predetto      Reale
+----------------------------------------------------------------------
+ 484   58   0.7000   0.9838   0.0000     0.9838    Rischio   Malattia
+ 378   65   0.7000   0.9838   1.0000     0.9838    Rischio   Malattia
+ 536   56   0.7000   0.9735   1.0000     0.9735    Rischio   Malattia
+ 719   57   0.7000   0.9151   0.0000     0.9151    Rischio   Malattia
+ 364   56   0.4000   0.8696   0.0000     0.8696    Rischio   Malattia
+ 310   57   0.7000   0.7980   0.0000     0.7980    Rischio   Malattia
+ 794   67   0.7000   0.7683   1.0000     0.7683    Rischio   Malattia
+ 847   39   0.1000   0.7471   0.0000     0.7471    Rischio   Malattia
+  31   53   0.4000   0.7417   0.0000     0.7417    Rischio   Malattia
+ 166   46   0.7000   0.6928   1.0000     0.6928    Rischio   Malattia
+ 313   41   0.4000   0.6560   0.0000     0.6560    Rischio   Malattia
+ 769   64   0.7000   0.4972   0.0000     0.4733         OK       Sano
+ 774   56   0.4000   0.3076   0.0000     0.3076         OK       Sano
+ 584   69   0.7000   0.2334   1.0000     0.2334         OK       Sano
+ 617   67   0.4000   0.2060   0.0000     0.2060         OK       Sano
+ 714   64   0.7000   0.1403   0.0000     0.1403         OK       Sano
+ 695   56   0.4000   0.1072   0.0000     0.1072         OK       Sano
+ 552   62   0.4000   0.0710   0.0000     0.0710         OK       Sano
+ 669   63   0.4000   0.0653   0.0000     0.0653         OK       Sano
+ 808   54   0.4000   0.0530   0.0000     0.0530         OK       Sano
+
+Valutazione:
+  KB sola:   13/20 (65.0%)
+  ML sola:   20/20 (100.0%)
+  Integrato: 20/20 (100.0%)

@@ -1,0 +1,154 @@
+======================================================================
+RISULTATI APPRENDIMENTO SUPERVISIONATO - DIAGNOSI CARDIACA
+======================================================================
+
+CONFRONTO MODELLI - 5-Fold Stratified Cross-Validation
+------------------------------------------------------------------------------------------
+Modello                         Accuracy      Precision         Recall             F1        ROC-AUC
+------------------------------------------------------------------------------------------
+Decision Tree             0.8410+/-0.0319 0.8597+/-0.0608 0.8604+/-0.0446 0.8574+/-0.0243 0.9056+/-0.0188
+Random Forest             0.8682+/-0.0304 0.8788+/-0.0481 0.8879+/-0.0334 0.8821+/-0.0254 0.9352+/-0.0178
+MLP (Rete Neurale)        0.8638+/-0.0111 0.8776+/-0.0373 0.8801+/-0.0360 0.8774+/-0.0079 0.9231+/-0.0112
+
+
+RISULTATI PER SINGOLA FOLD
+----------------------------------------------------------------------
+
+Decision Tree:
+  Fold 1: Acc=0.8478 Prec=0.9302 Rec=0.7843 F1=0.8511 AUC=0.9356
+  Fold 2: Acc=0.8804 Prec=0.9255 Rec=0.8529 F1=0.8878 AUC=0.9129
+  Fold 3: Acc=0.7826 Prec=0.7719 Rec=0.8627 F1=0.8148 AUC=0.8785
+  Fold 4: Acc=0.8470 Prec=0.8476 Rec=0.8812 F1=0.8641 AUC=0.9041
+  Fold 5: Acc=0.8470 Prec=0.8230 Rec=0.9208 F1=0.8692 AUC=0.8971
+
+Random Forest:
+  Fold 1: Acc=0.9130 Prec=0.9479 Rec=0.8922 F1=0.9192 AUC=0.9462
+  Fold 2: Acc=0.8587 Prec=0.9043 Rec=0.8333 F1=0.8673 AUC=0.9439
+  Fold 3: Acc=0.8261 Prec=0.8241 Rec=0.8725 F1=0.8476 AUC=0.9018
+  Fold 4: Acc=0.8907 Prec=0.8932 Rec=0.9109 F1=0.9020 AUC=0.9515
+  Fold 5: Acc=0.8525 Prec=0.8246 Rec=0.9307 F1=0.8744 AUC=0.9326
+
+MLP (Rete Neurale):
+  Fold 1: Acc=0.8804 Prec=0.9255 Rec=0.8529 F1=0.8878 AUC=0.9339
+  Fold 2: Acc=0.8587 Prec=0.9043 Rec=0.8333 F1=0.8673 AUC=0.9301
+  Fold 3: Acc=0.8641 Prec=0.8812 Rec=0.8725 F1=0.8768 AUC=0.9145
+  Fold 4: Acc=0.8689 Prec=0.8598 Rec=0.9109 F1=0.8846 AUC=0.9318
+  Fold 5: Acc=0.8470 Prec=0.8174 Rec=0.9307 F1=0.8704 AUC=0.9055
+
+
+STUDIO DI ABLAZIONE: CON vs SENZA FEATURE KB
+------------------------------------------------------------------------------------------
+Modello                        F1 (con KB)    F1 (senza KB)     Delta F1
+------------------------------------------------------------------------------------------
+Decision Tree             0.8574+/-0.0243  0.8423+/-0.0310  +0.0150
+Random Forest             0.8821+/-0.0254  0.8903+/-0.0197  -0.0082
+MLP (Rete Neurale)        0.8774+/-0.0079  0.8703+/-0.0173  +0.0071
+
+Dettaglio senza feature KB:
+Modello                         Accuracy      Precision         Recall             F1        ROC-AUC
+------------------------------------------------------------------------------------------
+Decision Tree             0.8312+/-0.0293 0.8702+/-0.0313 0.8191+/-0.0556 0.8423+/-0.0310 0.8946+/-0.0315
+Random Forest             0.8769+/-0.0229 0.8812+/-0.0368 0.9017+/-0.0375 0.8903+/-0.0197 0.9349+/-0.0197
+MLP (Rete Neurale)        0.8551+/-0.0185 0.8630+/-0.0291 0.8801+/-0.0415 0.8703+/-0.0173 0.9215+/-0.0161
+
+
+RISULTATI SINGOLO TEST SET (per confusion matrix e ROC)
+----------------------------------------------------------------------
+Modello                     Accuracy  Precision     Recall         F1    ROC-AUC
+----------------------------------------------------------------------
+Decision Tree                 0.8424     0.8925     0.8137     0.8513     0.8954
+Random Forest                 0.8859     0.9091     0.8824     0.8955     0.9408
+MLP (Rete Neurale)            0.8370     0.9091     0.7843     0.8421     0.9304
+
+
+MIGLIORI IPERPARAMETRI (GridSearchCV)
+----------------------------------------------------------------------
+
+Decision Tree:
+  Parametri: {'criterion': 'gini', 'max_depth': 5, 'min_samples_leaf': 10}
+  Miglior F1 CV: 0.8482
+
+Random Forest:
+  Parametri: {'max_depth': 10, 'min_samples_leaf': 3, 'n_estimators': 200}
+  Miglior F1 CV: 0.8771
+
+MLP (Rete Neurale):
+  Parametri: {'activation': 'relu', 'alpha': 0.001, 'hidden_layer_sizes': (128, 64)}
+  Miglior F1 CV: 0.8603
+
+
+FEATURE RANKING (Mutual Information)
+----------------------------------------------------------------------
+   1. kb_num_diagnosi                          0.3107
+   2. Slope_Up                                 0.2318
+   3. Slope_Flat                               0.1931
+   4. num_risk_factors                         0.1717
+   5. kb_fattori_correlati                     0.1603
+   6. kb_screening_level                       0.1561
+   7. ExerciseAngina                           0.1445
+   8. ChestPain_ASY                            0.1261
+   9. Oldpeak                                  0.1148
+  10. Cholesterol                              0.1122
+  11. kb_profilo_tipico                        0.1009
+  12. MaxHR                                    0.0931
+  13. bp_x_chol                                0.0815
+  14. age_x_oldpeak                            0.0711
+  15. hr_ratio                                 0.0678
+  16. age_x_chol                               0.0671
+  17. ChestPain_ATA                            0.0666
+  18. Sex                                      0.0474
+  19. hr_alta                                  0.0396
+  20. ECG_LVH                                  0.0381
+  21. Slope_Down                               0.0315
+  22. FastingBS                                0.0298
+  23. Age                                      0.0289
+  24. ChestPain_NAP                            0.0284
+  25. age_anziano                              0.0283
+  26. chol_alto                                0.0273
+  27. chol_borderline                          0.0271
+  28. bp_ipertensione                          0.0267
+  29. hr_normale                               0.0154
+  30. bp_normale                               0.0130
+
+
+Features utilizzate (40):
+   1. Age
+   2. Sex
+   3. RestingBP
+   4. Cholesterol
+   5. FastingBS
+   6. MaxHR
+   7. ExerciseAngina
+   8. Oldpeak
+   9. ChestPain_ATA
+  10. ChestPain_NAP
+  11. ChestPain_ASY
+  12. ChestPain_TA
+  13. ECG_Normal
+  14. ECG_ST
+  15. ECG_LVH
+  16. Slope_Up
+  17. Slope_Flat
+  18. Slope_Down
+  19. age_giovane
+  20. age_medio
+  21. age_anziano
+  22. chol_normale
+  23. chol_borderline
+  24. chol_alto
+  25. bp_normale
+  26. bp_elevata
+  27. bp_ipertensione
+  28. hr_ratio
+  29. hr_bassa
+  30. hr_normale
+  31. hr_alta
+  32. age_x_chol
+  33. age_x_maxhr
+  34. age_x_oldpeak
+  35. bp_x_chol
+  36. num_risk_factors
+  37. kb_screening_level
+  38. kb_num_diagnosi
+  39. kb_fattori_correlati
+  40. kb_profilo_tipico

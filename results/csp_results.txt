@@ -1,0 +1,62 @@
+RISULTATI RICERCA CSP - PROTOCOLLI DI TRATTAMENTO
+============================================================
+
+Formulazione CSP:
+  - Variabili: Paziente_1, ..., Paziente_N (assegnamento trattamenti)
+  - Dominio: protocolli disponibili (filtrati per controindicazioni)
+  - Vincoli hard:
+    * AllDifferentConstraint (diversita' di approccio)
+    * Controindicazioni per eta' (vincoli unari, pre-filtro)
+    * No interazioni farmacologiche (vincoli binari)
+  - Vincoli soft: score pesato (efficacia, costo, effetti collaterali)
+
+Protocolli disponibili:
+  - Dieta Mediterranea (lifestyle): Eff=0.60, Costo=0.10, Target=['colesterolo', 'pressione']
+  - Esercizio Aerobico Regolare (lifestyle): Eff=0.65, Costo=0.15, Target=['pressione', 'frequenza_cardiaca']
+  - Statine (Atorvastatina) (farmaco): Eff=0.85, Costo=0.40, Target=['colesterolo']
+  - ACE-Inibitori (Ramipril) (farmaco): Eff=0.80, Costo=0.35, Target=['pressione']
+  - Beta-Bloccanti (Bisoprololo) (farmaco): Eff=0.75, Costo=0.30, Target=['frequenza_cardiaca', 'pressione']
+  - Antiaggreganti (Aspirina) (farmaco): Eff=0.70, Costo=0.10, Target=['rischio_trombotico']
+  - Controllo Glicemico (Metformina) (farmaco): Eff=0.70, Costo=0.25, Target=['glicemia']
+  - Riabilitazione Cardiaca (programma): Eff=0.75, Costo=0.60, Target=['frequenza_cardiaca', 'pressione', 'colesterolo']
+
+Esempio 1 - 5 pazienti alto rischio:
+  Paziente 221 (Eta=46): Riabilitazione Cardiaca
+  Paziente 362 (Eta=47): Controllo Glicemico (Metformina)
+  Paziente 543 (Eta=54): Antiaggreganti (Aspirina)
+  Paziente 677 (Eta=51): Beta-Bloccanti (Bisoprololo)
+  Paziente 877 (Eta=60): Statine (Atorvastatina)
+
+Esempio 2 - Con ottimizzazione:
+  Paziente 221 (Eta=46): Riabilitazione Cardiaca [Eff=0.75]
+  Paziente 362 (Eta=47): Controllo Glicemico (Metformina) [Eff=0.70]
+  Paziente 543 (Eta=54): Beta-Bloccanti (Bisoprololo) [Eff=0.75]
+  Paziente 677 (Eta=51): Esercizio Aerobico Regolare [Eff=0.65]
+  Paziente 877 (Eta=60): Dieta Mediterranea [Eff=0.60]
+  Score ottimizzazione: 0.6983
+
+
+RICERCA SU GRAFO: BFS vs A*
+============================================================
+Grafo: 200 nodi, archi basati su similarita' clinica
+Partenza: Paziente 13 (Eta=39, Sano)
+Obiettivo: paziente con malattia cardiaca, eta' simile
+
+BFS (non informata):
+  Percorso (3 nodi, 53 espansi):
+    1. Paziente 13 (Eta=39, Sano)
+    2. Paziente 30 (Eta=51, Sano)
+    3. Paziente 58 (Eta=58, Malattia)
+
+A* (informata, euristica: distanza clinica dal target):
+  Percorso (4 nodi, 32 espansi, costo: 0.2048):
+    1. Paziente 13 (Eta=39, Sano)
+    2. Paziente 164 (Eta=42, Sano)
+    3. Paziente 182 (Eta=51, Sano)
+    4. Paziente 58 (Eta=58, Malattia)
+
+Confronto:
+  Metrica                          BFS         A*
+  Nodi espansi                      53         32
+  Lunghezza percorso                 3          4
+  Tempo (s)                     0.0001     0.0002

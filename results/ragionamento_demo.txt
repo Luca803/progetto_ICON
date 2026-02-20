@@ -1,0 +1,62 @@
+RAGIONAMENTO CON KNOWLEDGE BASE PROLOG - DIAGNOSI CARDIACA
+============================================================
+
+Classificazione Rischio (primi 20 pazienti):
+  Paziente   1: Eta=40, Rischio=moderato  , Reale=Sano
+  Paziente   2: Eta=49, Rischio=basso     , Reale=Malattia
+  Paziente   3: Eta=37, Rischio=moderato  , Reale=Sano
+  Paziente   4: Eta=48, Rischio=alto      , Reale=Malattia
+  Paziente   5: Eta=54, Rischio=moderato  , Reale=Sano
+  Paziente   6: Eta=39, Rischio=moderato  , Reale=Sano
+  Paziente   7: Eta=45, Rischio=basso     , Reale=Sano
+  Paziente   8: Eta=54, Rischio=basso     , Reale=Sano
+  Paziente   9: Eta=37, Rischio=alto      , Reale=Malattia
+  Paziente  10: Eta=48, Rischio=basso     , Reale=Sano
+  Paziente  11: Eta=37, Rischio=basso     , Reale=Sano
+  Paziente  12: Eta=58, Rischio=alto      , Reale=Malattia
+  Paziente  13: Eta=39, Rischio=moderato  , Reale=Sano
+  Paziente  14: Eta=49, Rischio=moderato  , Reale=Malattia
+  Paziente  15: Eta=42, Rischio=basso     , Reale=Sano
+  Paziente  16: Eta=54, Rischio=basso     , Reale=Sano
+  Paziente  17: Eta=38, Rischio=basso     , Reale=Malattia
+  Paziente  18: Eta=43, Rischio=moderato  , Reale=Sano
+  Paziente  19: Eta=60, Rischio=alto      , Reale=Malattia
+  Paziente  20: Eta=36, Rischio=moderato  , Reale=Malattia
+
+Diagnosi Abduttiva (pazienti alto rischio):
+  Paziente 4 (Eta=48):
+    -> ipertensione(138.0)
+    -> angina_da_sforzo
+    -> st_slope_patologico
+    -> depressione_st(1.5)
+    -> dolore_toracico_asintomatico
+  Paziente 9 (Eta=37):
+    -> ipertensione(140.0)
+    -> angina_da_sforzo
+    -> st_slope_patologico
+    -> depressione_st(1.5)
+    -> dolore_toracico_asintomatico
+  Paziente 12 (Eta=58):
+    -> eta_avanzata
+    -> ipertensione(136.0)
+    -> angina_da_sforzo
+    -> st_slope_patologico
+    -> depressione_st(2.0)
+  Paziente 19 (Eta=60):
+    -> eta_avanzata
+    -> colesterolo_elevato(248.0)
+    -> st_slope_patologico
+    -> dolore_toracico_asintomatico
+    -> sesso_maschile
+
+Correlazioni tra Fattori di Rischio:
+  ipertensione -> colesterolo_alto, diabete
+  diabete -> colesterolo_alto, ipertensione, rischio_coronarico
+  colesterolo_alto -> ipertensione, diabete
+  eta_avanzata -> ipertensione, colesterolo_alto
+
+Feature KB derivate:
+  kb_screening_level: 353/918 pazienti
+  kb_num_diagnosi: 60/918 pazienti
+  kb_fattori_correlati: 272/918 pazienti
+  kb_profilo_tipico: 169/918 pazienti
