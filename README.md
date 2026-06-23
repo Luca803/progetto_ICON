@@ -1,6 +1,6 @@
 # Sistema Intelligente di Diagnosi Malattia Cardiaca
 
-## Progetto per Ingegneria della Conoscenza - UNIBA 24/25
+## Progetto per Ingegneria della Conoscenza - UNIBA
 
 ### Descrizione
 Sistema di diagnosi e supporto decisionale per malattia cardiaca che integra tre approcci dell'Intelligenza Artificiale:
